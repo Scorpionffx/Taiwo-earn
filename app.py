@@ -1,115 +1,97 @@
 import streamlit as st
 import streamlit.components.v1 as components
-
-st.set_page_config(page_title="Taiwo Earn - OGADS ONLY", page_icon="💰", layout="centered")
-st.markdown("<style>#MainMenu, footer, header {visibility: hidden;} .block-container{padding:0 !important; max-width:480px; margin:0 auto;}</style>", unsafe_allow_html=True)
-
-html_code = """<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+st.set_page_config(page_title="Taiwo Earn", page_icon="💰", layout="centered")
+st.markdown("<style>#MainMenu,footer,header{visibility:hidden}.block-container{padding:0!important;max-width:480px}</style>", unsafe_allow_html=True)
+H = """<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
 body{background:#070B18;color:#E2E8F0;padding-bottom:20px}
-.top{padding:20px 16px 8px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900;color:#fff;cursor:pointer}.logo span{background:linear-gradient(90deg,#C9A227,#F5D76E);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.badge{background:linear-gradient(90deg,#C9A227,#F5D76E);color:#0B1220;padding:7px 12px;border-radius:100px;font-size:11px;font-weight:800}
-.hero{margin:14px 16px;background:linear-gradient(135deg,#111E3A,#1E2A1A);border:1px solid rgba(201,162,39,.5);padding:22px;border-radius:24px;box-shadow:0 15px 40px rgba(0,0,0,.4)}
-.hero h2{font-size:26px;color:#fff;line-height:1.2}.hero p{font-size:13px;color:#94A3B8;margin-top:9px;line-height:1.6}
-.hero-btn{margin-top:16px;background:linear-gradient(90deg,#C9A227,#F5D76E);color:#0B1220;border:none;padding:15px;border-radius:14px;font-weight:900;width:100%;cursor:pointer;font-size:15px;box-shadow:0 8px 20px rgba(201,162,39,.4)}
-.card{margin:12px 16px;background:#121C30;border:1px solid rgba(255,255,255,.08);padding:18px;border-radius:20px}
-.card h3{font-size:15px;color:#fff}.card p{font-size:13px;color:#94A3B8;margin-top:7px;line-height:1.6}
-.progress{height:10px;background:#0B1220;border-radius:100px;margin-top:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,#C9A227,#F5D76E);width:0%;transition:.5s}
-.row{display:flex;gap:10px;margin:0 16px}
-.mini{flex:1;background:#121C30;border:1px solid rgba(255,255,255,.08);padding:16px 8px;border-radius:18px;text-align:center}
-.mini b{font-size:22px;display:block;color:#fff}.mini span{font-size:11px;color:#94A3B8}
-.task{background:linear-gradient(180deg,#121C30,#0F172A);border:1px solid rgba(255,255,255,.08);margin:0 16px 14px;padding:20px;border-radius:22px;box-shadow:0 10px 25px rgba(0,0,0,.3)}
-.tag{font-size:11px;padding:6px 10px;border-radius:100px;background:#0B1220;border:1px solid rgba(201,162,39,.6);color:#F5D76E;font-weight:800}
-.task h4{font-size:16px;margin-top:10px;color:#fff}.task p{font-size:13px;color:#94A3B8;margin-top:6px;line-height:1.6}
-.task-btn{margin-top:12px;width:100%;padding:15px;border-radius:14px;border:none;background:linear-gradient(90deg,#C9A227,#F5D76E);color:#0B1220;font-weight:900;cursor:pointer;font-size:14px}
-.task-btn2{background:#0B1220;color:#fff;border:1px solid rgba(255,255,255,.15)}
-.task-btn:active{transform:scale(.98)} .task-btn:disabled{opacity:.5}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#0B1220;color:#fff;margin-top:11px;outline:none;font-size:15px}
-input:focus{border-color:#C9A227}
-.leader{margin:12px 16px;background:#121C30;border:1px solid rgba(255,255,255,.08);padding:18px;border-radius:20px}
-.leader-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
-.rank{width:30px;height:30px;border-radius:100px;background:linear-gradient(90deg,#C9A227,#F5D76E);color:#0B1220;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px}
-.rank2{background:#334155;color:#fff}
-.admin{margin:12px 16px;background:#FFFBEB;color:#0B1220;padding:18px;border-radius:20px;display:none}
-.bottom{position:sticky;bottom:0;background:#070B18;border-top:1px solid rgba(255,255,255,.1);display:flex;padding:12px;gap:6px;margin-top:16px}
-.bottom button{flex:1;padding:14px;border:none;border-radius:14px;background:transparent;color:#94A3B8;font-weight:800;cursor:pointer}
-.bottom button.active{background:#fff;color:#0B1220}
+.top{padding:18px 16px;display:flex;justify-content:space-between}
+.logo{font-size:24px;font-weight:900;color:#fff}.logo span{color:#C9A227}
+.badge{background:#C9A227;color:#000;padding:7px 12px;border-radius:100px;font-size:11px;font-weight:800}
+.prize{margin:12px 16px;background:linear-gradient(135deg,#151F36,#1E2A1A);border:1px solid #C9A227;padding:20px;border-radius:22px;text-align:center}
+.prize .big{font-size:32px;font-weight:900;color:#fff}
+.prize p{font-size:13px;color:#94A3B8;line-height:1.6}
+.split{display:flex;gap:8px;margin-top:10px}.split div{flex:1;background:rgba(255,255,255,.07);border-radius:12px;padding:10px}.split b{color:#fff}
+.card{margin:12px 16px;background:#121C30;padding:18px;border-radius:20px}
+.card h3{color:#fff}.card p{color:#94A3B8;font-size:13px;margin-top:6px;line-height:1.6}
+.bar{height:10px;background:#000;border-radius:100px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:#C9A227;width:0%}
+.row{display:flex;gap:10px;margin:0 16px}.mini{flex:1;background:#121C30;padding:14px;border-radius:16px;text-align:center}.mini b{font-size:20px;color:#fff}
+.task{margin:0 16px 12px;background:#121C30;padding:18px;border-radius:20px}
+.task h4{color:#fff;margin-top:8px}.task p{color:#94A3B8;font-size:13px}
+.btn{margin-top:10px;width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(90deg,#C9A227,#F5D76E);color:#000;font-weight:900;cursor:pointer}
+.btn2{background:#000;color:#fff;border:1px solid #444}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #444;background:#000;color:#fff;margin-top:10px}
+.lrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #222;font-size:13px}
+.admin{margin:12px 16px;background:#FFFBEB;color:#000;padding:16px;border-radius:18px;display:none}
+.bottom{position:sticky;bottom:0;background:#070B18;display:flex;padding:10px;gap:6px}
+.bottom button{flex:1;padding:13px;border:none;border-radius:12px;background:transparent;color:#94A3B8;font-weight:800}.bottom button.active{background:#fff;color:#000}
 .page{display:none}.page.active{display:block}
-.prize{margin:12px 16px;background:linear-gradient(135deg,#151F36,#1E2A1A);border:1px solid rgba(201,162,39,.5);padding:22px;border-radius:24px;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,.4)}
-.prize h3{font-size:11px;letter-spacing:1.5px;color:#C9A227}.prize .big{font-size:34px;font-weight:900;color:#fff;margin:8px 0}.prize p{font-size:13px;color:#94A3B8;line-height:1.6}
-.prizeSplit{display:flex;gap:8px;margin-top:12px}.prizeSplit div{flex:1;background:rgba(255,255,255,.07);border-radius:14px;padding:12px 4px}.prizeSplit b{color:#fff;font-size:14px}.prizeSplit span{font-size:11px;color:#94A3B8}
-.loginBox{margin:12px 16px;background:#121C30;border:1px solid rgba(255,255,255,.08);padding:22px;border-radius:22px}
-.spinBox{margin:12px 16px;background:#121C30;border:1px dashed rgba(201,162,39,.6);padding:18px;border-radius:20px;text-align:center}
-.mile{display:flex;gap:6px;margin-top:12px}.mile div{flex:1;background:rgba(255,255,255,.06);border-radius:12px;padding:9px 2px;font-size:11px}.mile b{display:block;color:#fff;font-size:12px}
-.feed{font-size:12px;color:#94A3B8;line-height:2}
-.streakCal{display:flex;gap:6px;margin-top:10px}.streakCal div{flex:1;text-align:center;font-size:11px;padding:8px 0;border-radius:10px;background:rgba(255,255,255,.06)}.streakCal .on{background:#C9A227;color:#0B1220;font-weight:800}
 </style></head><body>
-<div id="login" class="page active">
-<div class="top"><div class="logo">Taiwo <span>Earn</span></div><div class="badge">OGADS ONLY • V32</div></div>
-<div class="prize"><h3>MONTHLY PRIZE POOL • OGADS ONLY</h3><div class="big" id="prizePoolLogin">NGN 0</div><p>1st gets <b style="color:#fff">30%</b> • 2nd gets <b style="color:#fff">20%</b> of Taiwo's monthly earnings<br><b style="color:#fff">500 Points in 1 Month = Win</b></p><div class="prizeSplit"><div><b id="p1Login">NGN 0</b><br><span>1st • 30%</span></div><div><b id="p2Login">NGN 0</b><br><span>2nd • 20%</span></div></div><p id="countdown" style="margin-top:10px">Ends End of Month</p><div class="mile"><div><b>100</b>Bronze</div><div><b>250</b>Silver</div><div><b>400</b>Gold</div><div><b>500</b>Champion</div></div></div>
-<div class="loginBox"><h2 style="color:#fff">Welcome back 👋</h2><p style="color:#94A3B8;font-size:13px;margin-top:8px">OGADS ONLY • 1 Task = 10 Points • Check-In = 5 • Spin = 5 • Invite = 10</p><input id="helperName" placeholder="Full Name"><input id="helperPhone" placeholder="WhatsApp Number"><button class="task-btn" type="button" onclick="login()">Continue →</button><p style="font-size:11px;color:#64748B;margin-top:12px;text-align:center">500 Points in 1 Month = Qualify • 100% Real OGADS Tasks</p></div>
-</div>
-<div id="home" class="page">
-<div class="top"><div class="logo">Taiwo <span>Earn</span></div><div class="badge" id="helloBadge">Helper</div></div>
-<div class="prize"><h3>MONTHLY PRIZE • 1ST 30% • 2ND 20%</h3><div class="big" id="prizePoolHome">NGN 0</div><p id="prizeText">You have 0 / 500 points</p><div class="progress"><i id="prizeBar"></i></div><div class="prizeSplit"><div><b id="p1Home">NGN 0</b><br><span>1st 30%</span></div><div><b id="p2Home">NGN 0</b><br><span>2nd 20%</span></div></div><p id="countdown2" style="margin-top:10px">Ends End of Month</p><p id="levelText" style="margin-top:6px;font-weight:800;color:#fff">Level: Beginner</p></div>
-<div class="card" style="border:1px solid rgba(201,162,39,.4)"><h3>🔔 Reminder For You</h3><p id="reminderText">Good day! Claim your check-in today.</p><p style="font-size:11px;color:#F5D76E;">⏰ Reminder Time: <span id="reminderTimeText">8:00 AM</span> — Set phone alarm to this time.</p><div class="streakCal"><div id="d1">Mon</div><div id="d2">Tue</div><div id="d3">Wed</div><div id="d4">Thu</div><div id="d5">Fri</div><div id="d6">Sat</div><div id="d7">Sun</div></div></div>
-<div class="hero"><p style="font-size:11px;letter-spacing:1px;color:#C9A227;font-weight:800">THIS MONTH'S FOCUS • OGADS ONLY</p><h2 id="greeting">Good day,<br>Helper.</h2><p>Do OGADS tasks daily. 500 points in 1 month = you win monthly prize. Only real installs count.</p><button class="hero-btn" type="button" onclick="showPage('tasks')">View OGADS Tasks →</button></div>
-<div class="row"><div class="mini"><b id="myPoints">0</b><span>Points / 500</span></div><div class="mini"><b id="doneCount">0</b><span>Tasks</span></div><div class="mini"><b id="streakCount">0</b><span>Streak 🔥</span></div></div>
-<div class="card"><h3>🎯 Daily Mission</h3><p id="missionText">Do 2 OGADS tasks today for +10 bonus.</p><div class="progress"><i id="missionBar"></i></div></div>
-<div class="card"><h3>Daily Check-In • +5 Points</h3><p>3-day streak = +10 bonus • 7-day = +25 bonus.</p><button class="task-btn" type="button" id="checkinBtn" onclick="checkin()">Claim +5 Points</button></div>
-<div class="spinBox"><div style="font-size:36px">🎡</div><h3 style="color:#fff;margin-top:6px">Daily Spin • +5 Points</h3><button class="task-btn" type="button" id="spinBtn" onclick="spin()">Spin Now +5</button><p id="spinResult" style="margin-top:10px;font-weight:800;color:#C9A227"></p></div>
-<div class="card"><h3>🎁 Mystery Box</h3><p>Unlock after 5 OGADS tasks. Inside: +10 to +30 bonus.</p><button class="task-btn" type="button" id="mysteryBtn" onclick="openMystery()" disabled>Locked - Do 5 Tasks</button></div>
-<div class="card"><h3>⚡ Live Activity</h3><p class="feed" id="liveFeed">No activity yet — Be first today!</p></div>
-<div class="card"><h3>🏆 Last Month Winner</h3><p id="lastWinner">No winner yet — This month could be you! 500 points = Champion. Taiwo verifies all proofs before paying.</p></div>
-</div>
-<div id="tasks" class="page">
-<div class="top"><div class="logo">OGADS Tasks</div><div class="badge" id="pointsBadge">0 pts</div></div>
-<div class="card" style="text-align:center"><h3>🔒 OGADS ONLY — 100% Real</h3><p>Do each task carefully. Install, open app for 2 mins, then submit proof. Fake proofs = Disqualified.</p></div>
-<div class="task"><span class="tag">OGADS • 10 PTS • APP INSTALL</span><h4>📱 OGADS App Install 1</h4><p>Install this app via OGADS link, open it for 2 mins.</p><button class="task-btn" type="button" onclick="openLink('PASTE_YOUR_OGADS_LINK_1')">Open OGADS Task 1 →</button><input id="code1" placeholder="Proof code / Screenshot ID"><button class="task-btn task-btn2" type="button" id="btn1" onclick="submitTask(1,'code1','btn1')">Submit +10 Points</button></div>
-<div class="task"><span class="tag">OGADS • 10 PTS • GAME</span><h4>🎮 OGADS Game Install</h4><p>Install game via OGADS, play 2 mins, reach Level 2.</p><button class="task-btn" type="button" onclick="openLink('PASTE_YOUR_OGADS_LINK_2')">Open OGADS Game →</button><input id="code2" placeholder="Proof code / Game Username"><button class="task-btn task-btn2" type="button" id="btn2" onclick="submitTask(2,'code2','btn2')">Submit +10 Points</button></div>
-<div class="task"><span class="tag">OGADS • 10 PTS • SURVEY</span><h4>📝 OGADS Survey / Offer</h4><p>Complete OGADS survey / offer honestly.</p><button class="task-btn" type="button" onclick="openLink('PASTE_YOUR_OGADS_LINK_3')">Open OGADS Survey →</button><input id="code3" placeholder="Proof code"><button class="task-btn task-btn2" type="button" id="btn3" onclick="submitTask(3,'code3','btn3')">Submit +10 Points</button></div>
-<div class="task"><span class="tag">OGADS • 10 PTS • OFFERWALL</span><h4>🎁 OGADS Offerwall</h4><p>Complete any offer inside OGADS Offerwall.</p><button class="task-btn" type="button" onclick="openLink('PASTE_YOUR_OGADS_LINK_4')">Open OGADS Offerwall →</button><input id="code4" placeholder="Proof code"><button class="task-btn task-btn2" type="button" id="btn4" onclick="submitTask(4,'code4','btn4')">Submit +10 Points</button></div>
-<div class="card"><h3>⚠️ OGADS Rules</h3><p>• No VPN • No fake installs • No bots • 1 account per person • Taiwo checks every proof with OGADS dashboard. Cheating = 0 points + Ban.</p></div>
-</div>
-<div id="helpers" class="page">
-<div class="top"><div class="logo">Leaderboard</div><div class="badge">500 pts = Win</div></div>
-<div class="prize"><h3>ONLY 1ST & 2ND WIN MONTHLY</h3><div class="big" id="prizePoolLead">NGN 0</div><div class="prizeSplit"><div><b id="p1Lead">NGN 0</b><br><span>1st 30%</span></div><div><b id="p2Lead">NGN 0</b><br><span>2nd 20%</span></div></div></div>
-<div class="leader"><h3>🏆 Top Helpers This Month • OGADS</h3><div id="leaderList"></div></div>
-<div class="card"><h3>Invite & Earn +10 Points</h3><p>Share the app. Friend does 1 OGADS task = you get +10.</p><button class="task-btn" type="button" onclick="invite()">Copy Invite Link</button></div>
-</div>
-<div id="profile" class="page">
-<div class="top"><div class="logo">Profile</div><div class="badge">Helper</div></div>
-<div class="card"><h3>Your Record</h3><p>Name: <b style="color:#fff" id="profileName">-</b><br>Phone: <b style="color:#fff" id="profilePhone">-</b><br>Points: <b style="color:#fff" id="profilePoints">0</b> / 500<br>Level: <b style="color:#fff" id="profileLevel">Beginner</b><br>Streak: <b style="color:#fff" id="profileStreak">0 days</b><br>Reminder: <b style="color:#fff" id="profileReminder">8:00 AM Daily</b><br>Status: <b style="color:#fff" id="winnerStatus">Keep Going...</b></p></div>
-<div class="card"><h3>🔔 My Reminder Time</h3><p>Choose when app reminds you daily. Also set phone alarm.</p><select id="reminderSelect" onchange="setReminder(this.value)" style="width:100%;padding:13px;border-radius:12px;background:#0B1220;color:#fff;border:1px solid rgba(255,255,255,.15);margin-top:8px"><option>7:00 AM</option><option selected>8:00 AM</option><option>9:00 AM</option><option>12:00 PM</option><option>6:00 PM</option><option>8:00 PM</option></select></div>
-<div class="card"><h3>Support</h3><p>Need help? Chat with Taiwo.</p><button class="task-btn task-btn2" type="button" onclick="openLink('PASTE_YOUR_WHATSAPP_LINK')">Chat on WhatsApp →</button></div>
-<div id="adminBox" class="admin"><h3>FOUNDER DASHBOARD - Only Taiwo • OGADS</h3><p>Enter what you earned THIS MONTH from OGADS. 1st 30% • 2nd 20% • You keep 50%.</p><label style="font-size:12px;font-weight:800">OGADS EARNINGS THIS MONTH (NGN)</label><input id="weeklyEarnInput" type="number" placeholder="e.g. 120000"><button class="task-btn" type="button" onclick="saveEarnings()" style="background:#92400E;color:#fff">Save Earnings → Update Prize</button><p><b>Earnings:</b> NGN <span id="adminEarnInput">0</span><br><b>1st Prize (30%):</b> NGN <span id="adminP1">0</span><br><b>2nd Prize (20%):</b> NGN <span id="adminP2">0</span><br><b>Prize Pool (50%):</b> NGN <span id="adminPrize">0</span><br><b>You Keep (50%):</b> NGN <span id="adminKeep">0</span><br><b>Helpers:</b> <span id="adminHelpers">0</span> • <b>Points:</b> <span id="adminPoints">0</span> • <b>Tasks:</b> <span id="adminToday">0</span> • <b>Winners:</b> <span id="adminWinners">0</span><br><b>Top:</b> <span id="adminTop">-</span><br><b>Proofs:</b> <span id="adminCodes">None yet</span></p><button class="task-btn" type="button" onclick="resetMonth()" style="background:#DC2626;color:#fff">RESET MONTH - New Month</button><button class="task-btn" type="button" onclick="exportData()" style="background:#92400E;color:#fff">Download All Data</button></div>
-<p style="text-align:center;font-size:11px;color:#475569;padding:10px">Founder: Tap any logo 5 times to unlock Dashboard</p>
-</div>
-<div class="bottom"><button class="active" type="button" onclick="showPage('home',this)">Home</button><button type="button" onclick="showPage('tasks',this)">OGADS</button><button type="button" onclick="showPage('helpers',this)">Leaders</button><button type="button" onclick="showPage('profile',this)">Profile</button></div>
+<div id="login" class="page active"><div class="top"><div class="logo">Taiwo <span>Earn</span></div><div class="badge">OGADS ONLY</div></div>
+<div class="prize"><div style="color:#C9A227;font-size:11px;letter-spacing:1px">MONTHLY PRIZE POOL</div><div class="big" id="pL">NGN 0</div><p>1st <b style="color:#fff">30%</b> • 2nd <b style="color:#fff">20%</b><br><b style="color:#fff">500 Points = Win</b></p><div class="split"><div><b id="aL">NGN 0</b><br><span>1st 30%</span></div><div><b id="bL">NGN 0</b><br><span>2nd 20%</span></div></div><p id="cd1" style="margin-top:8px"></p></div>
+<div class="card"><h2 style="color:#fff">Welcome back 👋</h2><p>OGADS ONLY • Task=10pts • Check-In=5 • Spin=5</p><input id="n" placeholder="Full Name"><input id="ph" placeholder="WhatsApp Number"><button class="btn" onclick="login()">Continue →</button></div></div>
+<div id="home" class="page"><div class="top"><div class="logo">Taiwo <span>Earn</span></div><div class="badge" id="hi">Helper</div></div>
+<div class="prize"><div style="color:#C9A227;font-size:11px">MONTHLY PRIZE</div><div class="big" id="pH">NGN 0</div><p id="pt">0 / 500 points</p><div class="bar"><i id="bar"></i></div><div class="split"><div><b id="aH">NGN 0</b><br><span>1st 30%</span></div><div><b id="bH">NGN 0</b><br><span>2nd 20%</span></div></div><p id="cd2" style="margin-top:8px"></p><p id="lv" style="color:#fff;font-weight:800">Level: Beginner</p></div>
+<div class="card"><h3>🔔 Reminder</h3><p id="rem">Claim check-in today</p><p style="color:#F5D76E">⏰ <span id="remT">8:00 AM</span> - Set phone alarm</p></div>
+<div class="card"><h3>🎯 Daily Mission</h3><p id="mt">Do 2 OGADS tasks for +10 bonus</p><div class="bar"><i id="mb"></i></div></div>
+<div class="row"><div class="mini"><b id="myP">0</b><br><span style="color:#94A3B8;font-size:11px">Points</span></div><div class="mini"><b id="myD">0</b><br><span style="color:#94A3B8;font-size:11px">Tasks</span></div><div class="mini"><b id="myS">0</b><br><span style="color:#94A3B8;font-size:11px">Streak</span></div></div>
+<div class="card"><h3>Daily Check-In +5</h3><button class="btn" id="cb" onclick="chk()">Claim +5 Points</button></div>
+<div class="card" style="text-align:center"><div style="font-size:34px">🎡</div><h3>Daily Spin +5</h3><button class="btn" id="sb" onclick="spn()">Spin Now +5</button></div>
+<div class="card"><h3>🎁 Mystery Box</h3><button class="btn" id="myb" onclick="mys()" disabled>Locked - Do 5 Tasks</button></div>
+<div class="card"><h3>⚡ Live Activity</h3><p id="feed">No activity yet</p></div></div>
+<div id="tasks" class="page"><div class="top"><div class="logo">OGADS Tasks</div><div class="badge" id="pb">0 pts</div></div>
+<div class="card" style="text-align:center"><h3>🔒 OGADS ONLY</h3><p>Install, open 2 mins, submit proof. Fake = Ban.</p></div>
+<div class="task"><b style="color:#F5D76E;font-size:11px">OGADS • 10 PTS • APP</b><h4>📱 OGADS App Install 1</h4><p>Install via OGADS, open 2 mins.</p><button class="btn" onclick="op('PASTE_YOUR_OGADS_LINK_1')">Open Task 1 →</button><input id="c1" placeholder="Proof code"><button class="btn btn2" id="b1" onclick="sub(1,'c1','b1')">Submit +10</button></div>
+<div class="task"><b style="color:#F5D76E;font-size:11px">OGADS • 10 PTS • GAME</b><h4>🎮 OGADS Game Install</h4><p>Install game, play 2 mins.</p><button class="btn" onclick="op('PASTE_YOUR_OGADS_LINK_2')">Open Game →</button><input id="c2" placeholder="Proof / Username"><button class="btn btn2" id="b2" onclick="sub(2,'c2','b2')">Submit +10</button></div>
+<div class="task"><b style="color:#F5D76E;font-size:11px">OGADS • 10 PTS • SURVEY</b><h4>📝 OGADS Survey</h4><p>Complete survey honestly.</p><button class="btn" onclick="op('PASTE_YOUR_OGADS_LINK_3')">Open Survey →</button><input id="c3" placeholder="Proof code"><button class="btn btn2" id="b3" onclick="sub(3,'c3','b3')">Submit +10</button></div>
+<div class="task"><b style="color:#F5D76E;font-size:11px">OGADS • 10 PTS • OFFERWALL</b><h4>🎁 OGADS Offerwall</h4><p>Complete any offer.</p><button class="btn" onclick="op('PASTE_YOUR_OGADS_LINK_4')">Open Offerwall →</button><input id="c4" placeholder="Proof code"><button class="btn btn2" id="b4" onclick="sub(4,'c4','b4')">Submit +10</button></div></div>
+<div id="leaders" class="page"><div class="top"><div class="logo">Leaderboard</div><div class="badge">500 = Win</div></div>
+<div class="prize"><div class="big" id="pD">NGN 0</div><div class="split"><div><b id="aD">NGN 0</b><br><span>1st 30%</span></div><div><b id="bD">NGN 0</b><br><span>2nd 20%</span></div></div></div>
+<div class="card"><h3>🏆 Top This Month</h3><div id="ll"></div></div>
+<div class="card"><h3>Invite +10</h3><p>Friend does 1 OGADS task = you get +10</p><button class="btn" onclick="inv()">Copy Invite Link</button></div></div>
+<div id="profile" class="page"><div class="top"><div class="logo">Profile</div><div class="badge">Helper</div></div>
+<div class="card"><h3>Your Record</h3><p>Name: <b style="color:#fff" id="pn">-</b><br>Points: <b style="color:#fff" id="pp">0</b> / 500<br>Level: <b style="color:#fff" id="pl">Beginner</b><br>Status: <b style="color:#fff" id="ps">Keep Going</b></p></div>
+<div class="card"><h3>🔔 Reminder Time</h3><select id="rs" onchange="setR(this.value)"><option>7:00 AM</option><option selected>8:00 AM</option><option>9:00 AM</option><option>12:00 PM</option><option>6:00 PM</option><option>8:00 PM</option></select></div>
+<div class="card"><h3>Support</h3><button class="btn btn2" onclick="op('PASTE_YOUR_WHATSAPP_LINK')">Chat on WhatsApp →</button></div>
+<div id="adminBox" class="admin"><h3>FOUNDER - Taiwo Only</h3><input id="ei" type="number" placeholder="OGADS Earnings This Month e.g. 120000"><button class="btn" onclick="saveE()" style="background:#92400E;color:#fff">Save Earnings</button><p><b>Earnings:</b> NGN <span id="aE">0</span><br><b>1st 30%:</b> NGN <span id="a1">0</span><br><b>2nd 20%:</b> NGN <span id="a2">0</span><br><b>You Keep 50%:</b> NGN <span id="aK">0</span><br><b>Proofs:</b> <span id="aC">None</span></p><button class="btn" onclick="resetM()" style="background:#DC2626;color:#fff">RESET MONTH</button></div>
+<p style="text-align:center;font-size:11px;color:#475569;padding:10px">Founder: Tap logo 5 times for Dashboard</p></div>
+<div class="bottom"><button class="active" onclick="show('home',this)">Home</button><button onclick="show('tasks',this)">OGADS</button><button onclick="show('leaders',this)">Leaders</button><button onclick="show('profile',this)">Profile</button></div>
 <script>
-let helper=localStorage.getItem('te_helper')||'';let phone=localStorage.getItem('te_phone')||'';
-let points=parseInt(localStorage.getItem('te_points_v32')||0);let done=parseInt(localStorage.getItem('te_done')||0);let total=parseInt(localStorage.getItem('te_total')||0);
-let totalPoints=parseInt(localStorage.getItem('te_totalPoints')||0);
-let submitted=JSON.parse(localStorage.getItem('te_submitted')||'[]');let codes=JSON.parse(localStorage.getItem('te_codes')||'[]');let board=JSON.parse(localStorage.getItem('te_board')||'[]');
-let streak=parseInt(localStorage.getItem('te_streak')||0);let todayTasks=parseInt(localStorage.getItem('te_todayTasks')||0);let todayDate=localStorage.getItem('te_todayDate')||'';let missionDone=localStorage.getItem('te_missionDone')==='1';
-let weeklyEarn=parseInt(localStorage.getItem('te_weeklyEarn')||0);let taps=0;let reminder=localStorage.getItem('te_reminder')||'8:00 AM';
-function fmt(n){return 'NGN '+Number(n||0).toLocaleString();}
-function prizePool(){return Math.floor(weeklyEarn*0.5);}
-function prize1(){return Math.floor(weeklyEarn*0.30);}
-function prize2(){return Math.floor(weeklyEarn*0.20);}
-function levelName(){if(points>=500)return 'Champion';if(points>=400)return 'Gold';if(points>=250)return 'Silver';if(points>=100)return 'Bronze';return 'Beginner';}
-function login(){let n=document.getElementById('helperName').value.trim();let p=document.getElementById('helperPhone').value.trim();if(!n||!p){alert('Enter name + WhatsApp');return;}helper=n;phone=p;localStorage.setItem('te_helper',n);localStorage.setItem('te_phone',p);showPage('home');updateUI();}
-function setReminder(v){reminder=v;localStorage.setItem('te_reminder',v);updateUI();alert('Reminder set to '+v+' daily. Also set phone alarm!');}
-function saveEarnings(){let v=parseInt(document.getElementById('weeklyEarnInput').value||0);if(!v){alert('Enter amount e.g. 120000');return;}weeklyEarn=v;localStorage.setItem('te_weeklyEarn',v);updateUI();alert('Saved! 1st: '+fmt(prize1())+' • 2nd: '+fmt(prize2())+' • You keep: '+fmt(weeklyEarn-prize1()-prize2()));}
-function resetMonth(){if(!confirm('Reset month? Copy data first!'))return;points=0;done=0;totalPoints=0;board=[];submitted=[];codes=[];localStorage.setItem('te_points_v32',0);localStorage.setItem('te_done',0);localStorage.setItem('te_totalPoints',0);localStorage.setItem('te_board',JSON.stringify([]));localStorage.setItem('te_submitted',JSON.stringify([]));localStorage.setItem('te_codes',JSON.stringify([]));updateUI();alert('Month reset! New month started.');}
-function addPoints(p,msg){points+=p;totalPoints+=p;localStorage.setItem('te_points_v32',points);localStorage.setItem('te_totalPoints',totalPoints);updateBoard();updateUI();if(msg)alert(msg);}
-function updateBoard(){let f=board.find(x=>x.name===helper);if(f){f.points=points;f.done=done;}else if(helper){board.push({name:helper,points:points,done:done});}board.sort((a,b)=>b.points-a.points);localStorage.setItem('te_board',JSON.stringify(board));}
-function checkToday(){let t=new Date().toDateString();if(todayDate!==t){todayDate=t;todayTasks=0;missionDone=false;localStorage.setItem('te_todayDate',t);localStorage.setItem('te_todayTasks',0);localStorage.setItem('te_missionDone','0');}}
-function updateUI(){checkToday();let pool=prizePool();let p1=prize1(),p2=prize2();
-['prizePoolLogin','prizePoolHome','prizePoolLead'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerText=fmt(pool);});
-[['p1Login',p1],['p2Login',p2],['p1Home',p1],['p2Home',p2],['p1Lead',p1],['p2Lead',p2]].forEach(([id,v])=>{let el=document.getElementById(id);if(el)el.innerText=fmt(v);});
-let ae=document.getElementById('adminEarnInput');if(ae)ae.innerText=weeklyEarn.toLocaleString();let ap=document.getElementById('adminPrize');if(ap)ap.innerText=pool.toLocaleString();let ap1=document.getElementById('adminP1');if(ap1)ap1.innerText=p1.toLocaleString();let ap2=document.getElementById('adminP2');if(ap2)ap2.innerText=p2.toLocaleString();let ak=document.getElementById('adminKeep');if(ak)ak.innerText=(weeklyEarn-p1-p2).toLocaleString();
+let nm=localStorage.getItem('h')||'',ph=localStorage.getItem('ph')||'';
+let pts=+localStorage.getItem('pts')||0,dn=+localStorage.getItem('dn')||0,tt=+localStorage.getItem('tt')||0,stk=+localStorage.getItem('stk')||0;
+let subd=JSON.parse(localStorage.getItem('sub')||'[]'),codes=JSON.parse(localStorage.getItem('codes')||'[]'),board=JSON.parse(localStorage.getItem('board')||'[]');
+let earn=+localStorage.getItem('earn')||0,taps=0,rem=localStorage.getItem('rem')||'8:00 AM',miss=localStorage.getItem('miss')==='1',tdate=localStorage.getItem('td')||'';
+let F=n=>'NGN '+Number(n||0).toLocaleString(),P1=()=>Math.floor(earn*.3),P2=()=>Math.floor(earn*.2),PL=()=>Math.floor(earn*.5);
+let LV=()=>pts>=500?'Champion':pts>=400?'Gold':pts>=250?'Silver':pts>=100?'Bronze':'Beginner';
+function login(){let n=document.getElementById('n').value.trim(),p=document.getElementById('ph').value.trim();if(!n||!p){alert('Enter name + WhatsApp');return}nm=n;ph=p;localStorage.setItem('h',n);localStorage.setItem('ph',p);show('home');ui()}
+function setR(v){rem=v;localStorage.setItem('rem',v);ui();alert('Reminder '+v+' - also set phone alarm!')}
+function saveE(){let v=+document.getElementById('ei').value||0;if(!v){alert('Enter amount');return}earn=v;localStorage.setItem('earn',v);ui();alert('Saved! 1st '+F(P1())+' 2nd '+F(P2()))}
+function resetM(){if(!confirm('Reset month?'))return;pts=0;dn=0;board=[];subd=[];codes=[];localStorage.setItem('pts',0);localStorage.setItem('dn',0);localStorage.setItem('board','[]');localStorage.setItem('sub','[]');localStorage.setItem('codes','[]');ui();alert('Month reset!')}
+function add(p,m){pts+=p;localStorage.setItem('pts',pts);let f=board.find(x=>x.name===nm);if(f){f.points=pts;f.done=dn}else if(nm)board.push({name:nm,points:pts,done:dn});board.sort((a,b)=>b.points-a.points);localStorage.setItem('board',JSON.stringify(board));ui();if(m)alert(m)}
+function ui(){let t=new Date().toDateString();if(tdate!==t){tdate=t;tt=0;miss=false;localStorage.setItem('td',t);localStorage.setItem('tt',0);localStorage.setItem('miss','0')}
+let E=(id,v)=>{let e=document.getElementById(id);if(e)e.innerText=v};
+['pL','pH','pD'].forEach(id=>E(id,F(PL())));[['aL',P1()],['bL',P2()],['aH',P1()],['bH',P2()],['aD',P1()],['bD',P2()]].forEach(([id,v])=>E(id,F(v)));
+E('aE',earn.toLocaleString());E('a1',P1().toLocaleString());E('a2',P2().toLocaleString());E('aK',(earn-P1()-P2()).toLocaleString());E('aC',codes.length?codes.join(' | '):'None');
+E('myP',pts);E('myD',dn);E('myS',stk);E('pb',pts+' pts');E('pp',pts);E('pn',nm||'-');E('pl',LV());E('lv','Level: '+LV());E('pt','You have '+pts+' / 500 points');E('ps',pts>=500?'CHAMPION!':'Keep Going... '+(500-pts)+' to WIN');E('hi',nm?nm.split(' ')[0]:'Helper');E('remT',rem);
+let bar=document.getElementById('bar');if(bar)bar.style.width=Math.min(pts/500*100,100)+'%';
+let h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+E('rem',localStorage.getItem('chk')!==t?g+' '+(nm?nm.split(' ')[0]:'Helper')+' - Claim +5 Check-In now!':tt===0?'No OGADS task today - do 1 now!':tt===1?'1 more task = +10 bonus!':'Mission done! Come back tomorrow at '+rem);
+E('mt',miss?'Mission Done! +10 Added':'Do 2 OGADS tasks for +10. Today: '+tt+'/2');let mb=document.getElementById('mb');if(mb)mb.style.width=Math.min(tt/2*100,100)+'%';
+let L=document.getElementById('ll');if(L){L.innerHTML='';let s=[...board].sort((a,b)=>b.points-a.points).slice(0,10);if(!s.length)L.innerHTML='<div class="lrow"><span>You - Be First</span><span>0 pts</span></div>';s.forEach((u,i)=>{L.innerHTML+='<div class="lrow"><span>'+(i+1)+'. '+u.name+(u.name===nm?' (You)':'')+(u.points>=300?' ⭐ VIP':'')+'</span><span><b>'+u.points+' pts</b></span></div>'})}
+let fd=document.getElementById('feed');if(fd)fd.innerHTML=codes.length?codes.slice(-3).reverse().map(c=>'⚡ '+c).join('<br>'):'No activity yet';
+subd.forEach(n=>{let b=document.getElementById('b'+n);if(b){b.disabled=true;b.innerText='Submitted ✓ +10'}});
+E('cb',localStorage.getItem('chk')===t?'Claimed ✓':'Claim +5 Points');E('sb',localStorage.getItem('spn')===t?'Spun ✓':'Spin Now +5');
+let mb2=document.getElementById('myb');if(mb2){mb2.innerText=dn>=5?(localStorage.getItem('mys')===t?'Opened Today ✓':'Open Mystery Box'):'Locked - Do 5 Tasks';mb2.disabled=dn<5||localStorage.getItem('mys')===t}
+let now=new Date(),last=new Date(now.getFullYear(),now.getMonth()+1,0),df=last-now,d=Math.floor(df/86400000),hh=Math.floor(df%86400000/3600000);E('cd1','Ends '+last.toDateString()+' - '+d+'d '+hh+'h left');E('cd2',d+' days '+hh+'h left');
+let sel=document.getElementById('rs');if(sel)sel.value=rem}
+function show(id,b){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');window.scrollTo(0,0)}
+function op(u){if(!u||u.includes('PASTE_YOUR')){alert('Founder: Replace PASTE_YOUR link. OGADS approval pending.');return}window.open(u,'_blank')}
+function sub(n,iid,bid){if(subd.includes(n)){alert('Already submitted');return}let v=document.getElementById(iid).value.trim();if(!v){alert('Enter proof');return}dn++;tt++;subd.push(n);codes.push(nm+': OGADS '+n+'='+v);localStorage.setItem('dn',dn);localStorage.setItem('tt',tt);localStorage.setItem('sub',JSON.stringify(subd));localStorage.setItem('codes',JSON.stringify(codes));add(10,'+10 Points! Total: '+pts+' / 500');document.getElementById(iid).value='';if(tt>=2&&!miss){miss=true;localStorage.setItem('miss','1');add(10,'Mission Done! +10 Bonus')}ui()}
+function chk(){let t=new Date().toDateString();if(localStorage.getItem('chk')===t){alert('Already claimed');return}localStorage.setItem('chk',t);let y=new Date();y.setDate(y.getDate()-1);if(localStorage.getItem('sd')===y.toDateString())stk++;else stk=1;localStorage.setItem('stk',stk);localStorage.setItem('sd',t);let b=stk===3?10:stk===7?25:0;add(5,'+5 Check-In! Streak: '+stk);if(b)add(b,'Streak Bonus +'+b)}
+function spn(){let t=new Date().toDateString();if(localStorage.getItem('spn')===t){alert('Already spun');return}localStorage.setItem('spn',t);add(5,'Spin! +5 Points')}
+function mys(){let t=new Date().toDateString();if(localStorage.getItem('mys')===t){alert('Already opened');return}localStorage.setItem('mys',t);let w=[10,10,20,20,30][Math.floor(Math.random()*5)];add(w,'Mystery! +'+w)}
+function inv(){try{navigator.clipboard.writeText(location.href).then(()=>alert('Invite copied!'))}catch(e){alert(location.href)}}
+document.querySelectorAll('.logo').forEach(l=>l.addEventListener('click',()=>{taps++;if(taps>=5){document.getElementById('adminBox').style.display='block';show('profile');alert('Founder Dashboard Unlocked');taps=0}}));
+if(nm)show('home');ui();
+</script></body></html>"""
+components.html(H, height=1100, scrolling=True)
